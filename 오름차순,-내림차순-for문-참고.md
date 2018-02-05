@@ -1,4 +1,4 @@
-\\\ javascript
+/// javascript
 function getMinSum(A,B){
     var answer = 0;
 
@@ -50,4 +50,4 @@ var tA = [3, 1, 2],
     tB = [6, 8, 5];
 
 console.log(getMinSum(tA,tB));
-\\\
+///
