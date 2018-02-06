@@ -1,55 +1,36 @@
 
 ```javascript
-function getMinSum(A,B){
-    var answer = 0;
 
-  var tmp = 0;
-  console.log("bf_A : " + A);
-  console.log("bf_B : " + B);
+//오름차순
+var A = [4,8,6,2,3,9,5,7,1,10];
 
-  // 내림차순
-  for(var i=0; i<A.length; i++)
-  {
-    for(var j=i+1; j<A.length; j++)
-    {
-      if(B[i]<B[j])
-      {
-        tmp = B[j];
+  var asc = 0;
+  for(var i=0; i<A.length; i++){
+    for(var j=i+1; j<A.length; j++){
+      if(A[i]>A[j]){
+        asc = A[j];
+        A[j] = A[i];
+        A[i] = asc;
+      }
+    }
+  }
+
+console.log(A);
+
+//내림차순
+var B = [1,3,8,2,6,9,4,5,10,7];
+
+var des = 0;
+  for(var i=0; i<B.length; i++){
+    for(var j=i+1; j<B.length; j++){
+      if(B[i]<B[j]){
+        des = B[j];
         B[j] = B[i];
-        B[i] = tmp;
+        B[i] = des;
       }
     }
   }
 
-  // 오름차순
-  for(var i=0; i<A.length; i++)
-  {
-    for(var j=i+1; j<A.length; j++)
-    {
-      if(A[i]>A[j])
-      {
-        tmp = A[i];
-        A[i] = A[j];
-        A[j] = tmp;
-      }
-    }
-  }
+console.log(B);
 
-  console.log("st_A : " + A);
-  console.log("st_B : " + B);
-
-  for(var i=0; i<A.length; i++)
-  {
-    answer += (A[i] * B[i]);
-  }
-
-    return answer;
-}
-
-//아래 코드는 테스트를 위한 출력 코드 입니다.
-var tA = [3, 1, 2], 
-    tB = [6, 8, 5];
-
-console.log(getMinSum(tA,tB));
 ```
-
